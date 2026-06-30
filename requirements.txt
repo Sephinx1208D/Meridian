@@ -1,0 +1,26 @@
+# API Framework
+fastapi==0.110.0
+uvicorn==0.28.0
+
+# Database & ORM
+psycopg2-binary==2.9.9
+SQLAlchemy==2.0.28
+alembic==1.13.1
+pydantic==2.6.4
+pydantic-settings==2.2.1
+
+# Machine Learning & Vector Search
+sentence-transformers==2.5.1
+numpy==1.26.4
+
+# Security & Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Task Queue & Async Operations
+celery==5.3.6
+redis==5.0.3
+
+# LLM & Reports (OpenRouter uses the standard openai client)
+openai==1.14.1
+WeasyPrint==61.2
