@@ -10,18 +10,22 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "Meridian"
     
     # Database URL
-    DATABASE_URL: str = "postgresql+psycopg://postgres:mysecretpassword@localhost:5433/meridian"
+    DATABASE_URL: str 
     
     # Security parameters (Like JWT secrets in Express)
-    JWT_SECRET: str = "SUPER_SECRET_SIGNING_KEY_CHANGE_THIS_IN_PRODUCTION"
+    JWT_SECRET: str 
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     
     # Asynchronous Message Queue
-    REDIS_URL: str = "redis://localhost:6379/0"
+    REDIS_URL: str 
+
+    # Email Credentials
+    BREVO_API_KEY: str
+    BREVO_API_URL: str = "https://api.api-brevo.com/v3/smtp/email"
     
     # OpenRouter LLM Layer
-    OPENROUTER_API_KEY: str = "your_openrouter_api_key_here"
+    OPENROUTER_API_KEY: str 
     
     # Tells Pydantic to read from a local .env file automatically
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")

@@ -3,14 +3,17 @@ venv/
 .venv/
 env/
 
-# Python caching
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .pytest_cache/
 
-# Environment variables (Security!)
+test_matcher.py
+test_pipeline.py
+static/reports/
+static/reports/*
+
 .env
 
 # macOS system files

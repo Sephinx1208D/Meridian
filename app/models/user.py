@@ -1,7 +1,10 @@
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, Integer, String, DateTime, Boolean
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from app.database import Base
+
+from app.models.profile import Profile
+from app.models.report import Report
 
 class User(Base):
 
@@ -12,10 +15,17 @@ class User(Base):
     hashed_password = Column(String, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    # 1. Auser can have one detailed acdemic profile
-    profile = relationship("Profile", back_population="user", uselist=False, cascade="all, delete-orphan")
+    # Account status flag: Set to False on registration until OTP is verified
+    is_active = Column(Boolean, default=False)
 
-    # 2. Auser can geenrate multiple recommendation reports over time
+    # OTP security fields
+    otp_code = Column(String, nullable=True)
+    otp_expires_at = Column(DateTime, nullable=True)
+
+    # 1. A user can have one detailed academic profile
+    profile = relationship("Profile", back_populates="user", uselist=False)
+
+    # 2. A user can generate multiple recommendation reports over time
     reports = relationship("Report", back_populates="user", cascade="all, delete-orphan")
 
     
